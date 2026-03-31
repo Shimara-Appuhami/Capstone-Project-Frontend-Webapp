@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECA Final Project</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Enterprise Cloud Architecture</p>
+        <h1>Learning Resource Platform</h1>
+        <p class="hero-copy">This frontend proves the gateway, PostgreSQL service, MongoDB service, and Cloud Storage media flow are all reachable through a single backend entry point.</p>
+      </div>
+      <div class="hero-card">
+        <div class="metric">
+          <span>Gateway</span>
+          <strong id="gateway-url"></strong>
+        </div>
+        <button id="refresh-all" class="primary-button">Refresh Everything</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Student Service</h2>
+          <span>PostgreSQL</span>
+        </div>
+        <form id="user-form" class="stack">
+          <input name="fullName" placeholder="Full name" required>
+          <input name="email" placeholder="Email" type="email" required>
+          <input name="role" placeholder="Role" required>
+          <button class="primary-button" type="submit">Create User</button>
+        </form>
+        <div id="user-list" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Subject Service</h2>
+          <span>MongoDB</span>
+        </div>
+        <form id="catalog-form" class="stack">
+          <input name="title" placeholder="Title" required>
+          <input name="category" placeholder="Category" required>
+          <textarea name="description" placeholder="Description" required></textarea>
+          <input name="price" placeholder="Price" type="number" step="0.01" min="0" required>
+          <button class="primary-button" type="submit">Create Item</button>
+        </form>
+        <div id="catalog-list" class="list"></div>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <h2>Document Service</h2>
+          <span>Cloud Storage</span>
+        </div>
+        <form id="media-form" class="stack">
+          <input name="file" type="file" required>
+          <button class="primary-button" type="submit">Upload File</button>
+        </form>
+        <div id="media-list" class="list"></div>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <h2>Activity Log</h2>
+          <span>Frontend</span>
+        </div>
+        <pre id="activity-log" class="log"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="/runtime-config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
+
